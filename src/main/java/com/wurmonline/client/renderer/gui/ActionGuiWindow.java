@@ -72,6 +72,9 @@ public class ActionGuiWindow extends WWindow implements ButtonListener {
 
             WurmLabel number = new WurmLabel(String.format("%2d ", index + 1));
             panel = row("ActionGuiRow" + (index + 1), number, idBox, hbox("ActionGuiRowBtns" + (index + 1), targetBox, runButton));
+            // Rows nested in the vertical panels get stretched several times their height when
+            // the layout cascades; pin the height so they stay one line tall.
+            panel.sizeFlags |= FIXED_HEIGHT;
         }
 
         String text() {
@@ -240,9 +243,12 @@ public class ActionGuiWindow extends WWindow implements ButtonListener {
         int wanted = ActionQueue.size(hud);
         if (wanted != rowCount) {
             showRows(wanted);
-            // The panels don't grow the window themselves, so fit its height to the rows
-            // (unless it is minimised to its title bar).
-            if (!minimized) setLocation(x, y, width, main.calcHeight() + FRAME_H);
+        }
+        // The panels don't grow or shrink the window themselves, so keep its height fitted to
+        // the content (rows come and go, and a saved size may be too tall). Width stays free.
+        int fitHeight = main.calcHeight() + FRAME_H;
+        if (!minimized && height != fitHeight) {
+            setLocation(x, y, width, fitHeight);
         }
 
         if (!bridge.isAvailable()) return;
