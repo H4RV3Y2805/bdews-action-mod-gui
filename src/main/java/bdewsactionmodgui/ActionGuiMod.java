@@ -8,14 +8,15 @@ import org.gotti.wurmunlimited.modloader.interfaces.WurmClientMod;
 import org.gotti.wurmunlimited.modsupport.console.ConsoleListener;
 import org.gotti.wurmunlimited.modsupport.console.ModConsole;
 
+import java.util.Locale;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
 /**
  * Client mod entry point: adds a small window for bdew's Action mod.
  *
- * Open it from the main menu ("Action IDs") or with the console command "actgui";
- * "actgui run" presses its Run button (bindable to a key).
+ * Open it from the main menu ("Action IDs") or with the console command "actgui".
+ * "run1".."run11" and "runall" press its Run buttons, so they can be bound to keys.
  *
  * Start-up order: {@link #init()} hooks the end of HeadsUpDisplay.init(int, int); once the
  * HUD exists, {@link #onHudReady} loads our saved settings, builds the window and adds it
@@ -26,6 +27,8 @@ public class ActionGuiMod implements WurmClientMod, Initable, ConsoleListener {
     private static final Logger logger = Logger.getLogger("ActionGui");
     /** Console command that opens/closes the window. */
     private static final String COMMAND = "actgui";
+    /** Console command for the Run all button; run1..run11 are the rows' Run buttons. */
+    private static final String RUN_ALL = "runall";
 
     private final ActionModBridge bridge = new ActionModBridge();
     private final GuiSettings settings = new GuiSettings();
@@ -60,23 +63,32 @@ public class ActionGuiMod implements WurmClientMod, Initable, ConsoleListener {
     }
 
     /**
-     * Console hook: "actgui" opens/closes the window, "actgui run" presses its Run button.
-     * Key binds run console commands too, so {@code bind F6 "actgui run"} puts Run on a key.
+     * Console hook:
+     *   actgui           opens/closes the window
+     *   run1 .. run11    the Run button of that row
+     *   runall           the Run all button
+     * Key binds run console commands too, so {@code bind F6 "run1"} puts a row on a key.
      * Every other command is left to the game/other mods.
      */
     @Override
     public boolean handleInput(String input, Boolean silent) {
         if (input == null) return false;
-        String[] words = input.trim().split("\\s+");
-        if (!COMMAND.equalsIgnoreCase(words[0])) return false;
+        String cmd = input.trim().toLowerCase(Locale.ROOT);
+        int row = 0;
+        if (cmd.matches("run\\d{1,2}")) {
+            row = Integer.parseInt(cmd.substring(3));
+            if (row < 1 || row > ActionQueue.MAX_ROWS) return false;
+        } else if (!cmd.equals(COMMAND) && !cmd.equals(RUN_ALL)) {
+            return false;
+        }
         if (window == null) {
             System.out.println("[ActionGui] Window not ready yet - log in first.");
-        } else if (words.length == 1) {
-            window.toggle();
-        } else if (words.length == 2 && words[1].equalsIgnoreCase("run")) {
-            window.run();
+        } else if (row > 0) {
+            window.runRow(row - 1);
+        } else if (cmd.equals(RUN_ALL)) {
+            window.runAll();
         } else {
-            System.out.println("Usage: " + COMMAND + " [run]");
+            window.toggle();
         }
         return true;
     }

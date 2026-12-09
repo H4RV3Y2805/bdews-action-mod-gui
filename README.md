@@ -1,8 +1,9 @@
 # bdew's Action Mod GUI
 
 A small in-game window for **[bdew's Action mod](https://github.com/bdew-wurm/action)** for Wurm Unlimited.
-Turn the action ID numbers in menus on or off with a click, and run any action by typing its ID
-and pressing **Run**, without typing `act_show` / `act` console commands.
+Turn the action ID numbers in menus on or off with a click, set up a queue of actions by ID, and
+run one of them or the whole queue with a button or a key, without typing `act_show` / `act`
+console commands.
 
 > This is an unofficial add-on. It is not made by or affiliated with bdew. It needs bdew's
 > Action mod installed and does not change that mod in any way.
@@ -11,16 +12,22 @@ and pressing **Run**, without typing `act_show` / `act` console commands.
 
 - **Show action IDs: On / Off**. The same as `act_show on` / `act_show off`: menu entries get
   their ID number added, e.g. `Dig (144)`.
-- **ID box + target + Run**. Type an action ID, pick what it acts on, then click **Run** or press
-  Enter. The same as `act <id> <target>`.
+- **One row per action you can queue.** The window works out your queue size the same way the
+  game does, from Mind Logic: 3 actions to start with, one more for every 10 Mind Logic above 20
+  (up to 11 at 100). New rows appear by themselves as the skill goes up.
+- **Each row: ID box + target + Run**. Type an action ID, pick what it acts on, then click the
+  row's **Run** or press Enter. The same as `act <id> <target>`.
+- **Run all** sends every row that has an ID as one queue, the same as
+  `act 145 selected|145 selected|156 selected`. Empty rows are skipped.
   - Targets in the dropdown: `selected` (what's in the select bar), `tile` (the tile you're on),
     `tool` (your active tool), `body`, `area` (the 3x3 tiles around you), `hover` (whatever the
     mouse is over: for use with a key bind, see below).
   - You can also type a target after the ID, which overrides the dropdown, e.g. `144 tile_n`,
-    `144 @tb3`. Several actions can be joined with `|`, e.g. `144 tile|145`.
+    `144 @tb3`. A row can also hold several actions joined with `|`, e.g. `144 tile|145`.
     See the [Action mod's README](https://github.com/bdew-wurm/action) for every target.
-- The last ID and target are remembered between logins.
-- **Put Run on a key**: the console command `actgui run` does the same as clicking Run.
+- Every row's ID and target are remembered between logins.
+- **Put the buttons on keys**: the console commands `run1`, `run2`, ... and `runall` do the same
+  as clicking those buttons.
 - Changes made with `act_show` in the console show up in the window too.
 - The window can be resized and remembers its position, like the game's own windows.
 
@@ -48,20 +55,28 @@ and pressing **Run**, without typing `act_show` / `act` console commands.
 
 Open the window from the main menu (**Action IDs**) or type `actgui` in the console.
 
-### Running the action with a key
+### Running actions with a key
 
-Bind a key to `actgui run` in the console, for example:
+Each button has a console command, so you can bind keys to them in the console:
+
+| Command | Same as |
+|---|---|
+| `run1` ... `run11` | that row's **Run** button |
+| `runall` | **Run all** |
+
+For example:
 
 ```
-bind F6 "actgui run"
+bind F6 "run1"
+bind Numpad5 "runall"
 ```
 
-Pressing F6 then runs whatever ID and target are in the window, even when the window is closed.
-Change the ID in the window and the same key runs the new action, with no need to rebind. With the
-`hover` target, the action goes to whatever your mouse is over in the world.
+The keys work even when the window is closed. Change the IDs in the window and the same keys run
+the new actions, with no need to rebind. With the `hover` target, an action goes to whatever your
+mouse is over in the world. A row that isn't shown (because your queue is shorter) can't be run.
 
 (To bind one fixed action instead, you can bind the Action mod's own command directly, e.g.
-`bind F7 "act 144 tile"`.)
+`bind F7 "act 144 tile|145 tile"`.)
 
 Settings are saved in `WurmLauncher/mods/bdews-action-mod-gui/settings.properties`.
 
