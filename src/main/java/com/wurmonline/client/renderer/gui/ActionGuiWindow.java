@@ -72,9 +72,6 @@ public class ActionGuiWindow extends WWindow implements ButtonListener {
 
             WurmLabel number = new WurmLabel(String.format("%2d ", index + 1));
             panel = row("ActionGuiRow" + (index + 1), number, idBox, hbox("ActionGuiRowBtns" + (index + 1), targetBox, runButton));
-            // Rows nested in the vertical panels get stretched several times their height when
-            // the layout cascades; pin the height so they stay one line tall.
-            panel.sizeFlags |= FIXED_HEIGHT;
         }
 
         String text() {
@@ -169,12 +166,15 @@ public class ActionGuiWindow extends WWindow implements ButtonListener {
 
     /** A row: west stays its natural width, center stretches, east is pinned right. */
     private static WurmBorderPanel row(String name, FlexComponent west, FlexComponent center, FlexComponent east) {
+        // Measure before adding: a new WurmBorderPanel is 64x64, and adding a part stretches it
+        // to that height, so measuring afterwards makes every row 64px tall.
+        int w = west.width + center.width + east.width + GAP * 2;
+        int h = Math.max(west.height, Math.max(center.height, east.height));
         WurmBorderPanel p = new WurmBorderPanel(name);
         p.setComponent(west, WurmBorderPanel.WEST);
         p.setComponent(center, WurmBorderPanel.CENTER);
         p.setComponent(east, WurmBorderPanel.EAST);
-        int h = Math.max(west.height, Math.max(center.height, east.height));
-        p.setSize(west.width + center.width + east.width + GAP * 2, h);
+        p.setSize(w, h);
         return p;
     }
 
