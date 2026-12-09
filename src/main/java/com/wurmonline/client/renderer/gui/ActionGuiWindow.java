@@ -205,8 +205,11 @@ public class ActionGuiWindow extends WWindow implements ButtonListener {
         if (button == runButton) run();
     }
 
-    /** Runs what is in the ID box, adding the chosen target to any bare ID. */
-    private void run() {
+    /**
+     * Runs what is in the ID box, adding the chosen target to any bare ID. Used by the Run
+     * button, Enter in the ID box, and the "actgui run" command (so it can go on a key).
+     */
+    public void run() {
         if (!bridge.isAvailable()) return;
         String input = idBox.getText() == null ? "" : idBox.getText().trim();
         if (input.isEmpty()) {

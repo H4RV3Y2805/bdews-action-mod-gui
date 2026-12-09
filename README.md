@@ -14,11 +14,13 @@ and pressing **Run**, without typing `act_show` / `act` console commands.
 - **ID box + target + Run**. Type an action ID, pick what it acts on, then click **Run** or press
   Enter. The same as `act <id> <target>`.
   - Targets in the dropdown: `selected` (what's in the select bar), `tile` (the tile you're on),
-    `tool` (your active tool), `body`, `area` (the 3x3 tiles around you).
+    `tool` (your active tool), `body`, `area` (the 3x3 tiles around you), `hover` (whatever the
+    mouse is over: for use with a key bind, see below).
   - You can also type a target after the ID, which overrides the dropdown, e.g. `144 tile_n`,
     `144 @tb3`. Several actions can be joined with `|`, e.g. `144 tile|145`.
     See the [Action mod's README](https://github.com/bdew-wurm/action) for every target.
 - The last ID and target are remembered between logins.
+- **Put Run on a key**: the console command `actgui run` does the same as clicking Run.
 - Changes made with `act_show` in the console show up in the window too.
 - The window can be resized and remembers its position, like the game's own windows.
 
@@ -45,6 +47,21 @@ and pressing **Run**, without typing `act_show` / `act` console commands.
 ## Usage
 
 Open the window from the main menu (**Action IDs**) or type `actgui` in the console.
+
+### Running the action with a key
+
+Bind a key to `actgui run` in the console, for example:
+
+```
+bind F6 "actgui run"
+```
+
+Pressing F6 then runs whatever ID and target are in the window, even when the window is closed.
+Change the ID in the window and the same key runs the new action, with no need to rebind. With the
+`hover` target, the action goes to whatever your mouse is over in the world.
+
+(To bind one fixed action instead, you can bind the Action mod's own command directly, e.g.
+`bind F7 "act 144 tile"`.)
 
 Settings are saved in `WurmLauncher/mods/bdews-action-mod-gui/settings.properties`.
 

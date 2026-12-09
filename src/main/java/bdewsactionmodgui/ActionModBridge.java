@@ -22,8 +22,12 @@ public final class ActionModBridge {
     /** Main class of the Action mod. */
     private static final String ACTION_CLASS = "net.bdew.wurm.action.ActionMod";
 
-    /** Targets offered in the window. The Action mod accepts more (tile_n, @tb1, hover, ...) if typed after the ID. */
-    public static final String[] TARGETS = {"selected", "tile", "tool", "body", "area"};
+    /**
+     * Targets offered in the window. "hover" only makes sense from a key bind ("actgui run"),
+     * since clicking Run puts the mouse over our window. The Action mod accepts more
+     * (tile_n, @tb1, ...) if typed after the ID.
+     */
+    public static final String[] TARGETS = {"selected", "tile", "tool", "body", "area", "hover"};
     public static final String DEFAULT_TARGET = "selected";
 
     private Field showField;

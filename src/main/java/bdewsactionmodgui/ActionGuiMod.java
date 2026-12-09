@@ -14,7 +14,8 @@ import java.util.logging.Logger;
 /**
  * Client mod entry point: adds a small window for bdew's Action mod.
  *
- * Open it from the main menu ("Action IDs") or with the console command "actgui".
+ * Open it from the main menu ("Action IDs") or with the console command "actgui";
+ * "actgui run" presses its Run button (bindable to a key).
  *
  * Start-up order: {@link #init()} hooks the end of HeadsUpDisplay.init(int, int); once the
  * HUD exists, {@link #onHudReady} loads our saved settings, builds the window and adds it
@@ -58,14 +59,24 @@ public class ActionGuiMod implements WurmClientMod, Initable, ConsoleListener {
         }
     }
 
-    /** Console hook: handles "actgui" and leaves every other command to the game/other mods. */
+    /**
+     * Console hook: "actgui" opens/closes the window, "actgui run" presses its Run button.
+     * Key binds run console commands too, so {@code bind F6 "actgui run"} puts Run on a key.
+     * Every other command is left to the game/other mods.
+     */
     @Override
     public boolean handleInput(String input, Boolean silent) {
-        if (input == null || !COMMAND.equals(input.trim())) return false;
-        if (window != null) {
-            window.toggle();
-        } else {
+        if (input == null) return false;
+        String[] words = input.trim().split("\\s+");
+        if (!COMMAND.equalsIgnoreCase(words[0])) return false;
+        if (window == null) {
             System.out.println("[ActionGui] Window not ready yet - log in first.");
+        } else if (words.length == 1) {
+            window.toggle();
+        } else if (words.length == 2 && words[1].equalsIgnoreCase("run")) {
+            window.run();
+        } else {
+            System.out.println("Usage: " + COMMAND + " [run]");
         }
         return true;
     }
