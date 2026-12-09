@@ -5,6 +5,8 @@ Turn the action ID numbers in menus on or off with a click, set up a queue of ac
 run one of them or the whole queue with a button or a key, without typing `act_show` / `act`
 console commands.
 
+![The Action IDs window in game](docs/screenshot.png)
+
 > This is an unofficial add-on. It is not made by or affiliated with bdew. It needs bdew's
 > Action mod installed and does not change that mod in any way.
 
